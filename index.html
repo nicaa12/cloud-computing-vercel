@@ -129,7 +129,8 @@
     }
 
     .nav-pills a:hover,
-    .nav-pills a:focus-visible {
+    .nav-pills a:focus-visible,
+    .nav-pills a[aria-current="page"] {
       color: var(--ink);
       background: var(--panel-strong);
       border-color: rgba(8, 127, 123, 0.34);
@@ -533,6 +534,92 @@
       transform: translateX(4px);
     }
 
+    .site-viewer {
+      margin-top: 22px;
+      padding: 22px 0 12px;
+    }
+
+    .viewer-shell {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .viewer-shell.is-open {
+      display: block;
+      animation: viewerIn 240ms ease both;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .viewer-kicker {
+      display: block;
+      margin-bottom: 4px;
+      color: #087f7b;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .viewer-toolbar h2 {
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 1.9rem);
+    }
+
+    .viewer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .viewer-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 13px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 850;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .viewer-button:hover,
+    .viewer-button:focus-visible {
+      border-color: rgba(8, 127, 123, 0.34);
+      background: #fff;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .viewer-frame {
+      display: block;
+      width: 100%;
+      height: min(82vh, 920px);
+      min-height: 680px;
+      border: 0;
+      background: #fff;
+    }
+
     .footer {
       display: flex;
       justify-content: space-between;
@@ -587,6 +674,17 @@
       }
     }
 
+    @keyframes viewerIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 920px) {
       .topbar,
       .section-head,
@@ -614,6 +712,15 @@
 
       .member-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .viewer-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .viewer-actions {
+        justify-content: flex-start;
       }
     }
 
@@ -659,6 +766,11 @@
       .node.data {
         right: 14px;
       }
+
+      .viewer-frame {
+        height: 78vh;
+        min-height: 560px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -684,10 +796,10 @@
       </a>
 
       <nav class="nav-pills" aria-label="Website anggota">
-        <a href="lia/">Lia</a>
-        <a href="natari/">Natari</a>
-        <a href="nica/">Nica</a>
-        <a href="susanti/">Susanti</a>
+        <a href="#site-viewer" data-site="lia">Lia</a>
+        <a href="#site-viewer" data-site="natari">Natari</a>
+        <a href="#site-viewer" data-site="nica">Nica</a>
+        <a href="#site-viewer" data-site="susanti">Susanti</a>
       </nav>
     </header>
 
@@ -748,37 +860,53 @@
     <section class="directory" id="directory" aria-labelledby="directory-title">
       <div class="section-head">
         <h2 id="directory-title">Direktori Website</h2>
-        <p>Pilih nama anggota untuk membuka halaman website masing-masing melalui rute yang siap dideploy di Vercel.</p>
+        <p>Pilih nama anggota untuk menampilkan website masing-masing langsung di halaman ini tanpa pindah rute.</p>
       </div>
 
       <div class="member-grid">
-        <a class="member-card" style="--accent: #087f7b;" href="lia/">
+        <a class="member-card" style="--accent: #087f7b;" href="#site-viewer" data-site="lia">
           <span>LA</span>
-          <h3>Nur Annisa</h3>
-          <p>235520211014</p>
+          <h3>Nur Aulia Rhidhatullahmi</h3>
+          <p>235520211007</p>
           <strong class="open-site">Buka Lia</strong>
         </a>
 
-        <a class="member-card" style="--accent: #4179d8;" href="nica/">
-          <span>NA</span>
-          <h3>Nur Aulia Rhidhatullahmi</h3>
-          <p>235520211007</p>
+        <a class="member-card" style="--accent: #4179d8;" href="#site-viewer" data-site="nica">
+          <span>NC</span>
+          <h3>Nur Annisa</h3>
+          <p>235520211014</p>
           <strong class="open-site">Buka Nica</strong>
         </a>
 
-        <a class="member-card" style="--accent: #ff7a59;" href="natari/">
+        <a class="member-card" style="--accent: #ff7a59;" href="#site-viewer" data-site="natari">
           <span>ND</span>
           <h3>Natari Desritalia</h3>
           <p>235520211017</p>
           <strong class="open-site">Buka Natari</strong>
         </a>
 
-        <a class="member-card" style="--accent: #f5b74e;" href="susanti/">
+        <a class="member-card" style="--accent: #f5b74e;" href="#site-viewer" data-site="susanti">
           <span>SN</span>
           <h3>Susanti Nasalfa</h3>
           <p>235520211023</p>
           <strong class="open-site">Buka Susanti</strong>
         </a>
+      </div>
+    </section>
+
+    <section class="site-viewer" id="site-viewer" aria-label="Preview website anggota">
+      <div class="viewer-shell" id="viewerShell">
+        <div class="viewer-toolbar">
+          <div>
+            <span class="viewer-kicker">Website Anggota</span>
+            <h2 id="viewerTitle">Pilih website untuk ditampilkan</h2>
+          </div>
+          <div class="viewer-actions">
+            <button class="viewer-button" type="button" id="closeViewer">Kembali</button>
+            <a class="viewer-button" id="openOriginal" href="index.html" target="_blank" rel="noreferrer">Buka Tab</a>
+          </div>
+        </div>
+        <iframe class="viewer-frame" id="portfolioFrame" title="Preview website anggota" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
       </div>
     </section>
 
@@ -887,6 +1015,161 @@
     if (prefersReducedMotion) {
       cancelAnimationFrame(animationFrame);
     }
+
+    const portfolioSites = {
+      lia: {
+        title: "Nur Aulia Rhidhatullahmi",
+        file: "lia/DataPribadi.html",
+        base: "lia/",
+      },
+      natari: {
+        title: "Natari Desritalia",
+        file: "natari/natari-portfolio.html",
+        base: "natari/",
+      },
+      nica: {
+        title: "Nur Annisa",
+        file: "nica/templet/cv.html",
+        base: "nica/templet/",
+      },
+      susanti: {
+        title: "Susanti Nasalfa",
+        file: "susanti/portfolio-susanti.html",
+        base: "susanti/",
+      },
+    };
+
+    const viewerShell = document.getElementById("viewerShell");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const portfolioFrame = document.getElementById("portfolioFrame");
+    const openOriginal = document.getElementById("openOriginal");
+    const closeViewer = document.getElementById("closeViewer");
+    const siteTriggers = document.querySelectorAll("[data-site]");
+
+    function loadingDocument(title) {
+      return `<!doctype html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Memuat ${title}</title>
+        <style>
+          body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            color: #12201c;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #f7faf7, #edf6f3);
+          }
+          .loader {
+            padding: 22px 26px;
+            border: 1px solid rgba(18, 32, 28, 0.14);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 18px 40px rgba(21, 44, 38, 0.12);
+            font-weight: 800;
+          }
+        </style>
+      </head>
+      <body><div class="loader">Memuat ${title}...</div></body>
+      </html>`;
+    }
+
+    function prepareSubWebsite(html, siteKey) {
+      const site = portfolioSites[siteKey];
+      const baseUrl = new URL(site.base, window.location.href).href;
+      const anchorFix = `<script>
+        document.addEventListener("click", function(event) {
+          const anchor = event.target.closest('a[href^="#"]');
+          if (!anchor) return;
+
+          const targetId = anchor.getAttribute("href").slice(1);
+          event.preventDefault();
+
+          if (!targetId) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      <\/script>`;
+      let prepared = html
+        .replaceAll('href="/statik/', 'href="/nica/statik/')
+        .replaceAll('src="/statik/', 'src="/nica/statik/');
+
+      const baseTag = `<base href="${baseUrl}">`;
+
+      if (/<head[^>]*>/i.test(prepared)) {
+        prepared = prepared.replace(/<head[^>]*>/i, (match) => `${match}\n${baseTag}`);
+      } else {
+        prepared = `<!doctype html><html lang="id"><head>${baseTag}</head><body>${prepared}</body></html>`;
+      }
+
+      if (/<\/body>/i.test(prepared)) {
+        prepared = prepared.replace(/<\/body>/i, `${anchorFix}</body>`);
+      } else {
+        prepared += anchorFix;
+      }
+
+      return prepared;
+    }
+
+    function setActiveSite(siteKey) {
+      siteTriggers.forEach((trigger) => {
+        if (trigger.dataset.site === siteKey) {
+          trigger.setAttribute("aria-current", "page");
+        } else {
+          trigger.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    async function loadPortfolio(siteKey) {
+      const site = portfolioSites[siteKey];
+      if (!site) return;
+
+      viewerShell.classList.add("is-open");
+      viewerTitle.textContent = site.title;
+      openOriginal.href = site.file;
+      setActiveSite(siteKey);
+      portfolioFrame.removeAttribute("src");
+      portfolioFrame.srcdoc = loadingDocument(site.title);
+      viewerShell.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      try {
+        const response = await fetch(site.file, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const html = await response.text();
+        portfolioFrame.srcdoc = prepareSubWebsite(html, siteKey);
+      } catch (error) {
+        portfolioFrame.removeAttribute("srcdoc");
+        portfolioFrame.src = site.file;
+      }
+    }
+
+    siteTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        loadPortfolio(trigger.dataset.site);
+      });
+    });
+
+    closeViewer.addEventListener("click", () => {
+      viewerShell.classList.remove("is-open");
+      portfolioFrame.removeAttribute("src");
+      portfolioFrame.removeAttribute("srcdoc");
+      setActiveSite("");
+      document.getElementById("directory").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   </script>
 </body>
 </html>

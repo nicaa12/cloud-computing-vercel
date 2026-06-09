@@ -35,6 +35,22 @@ header img{
     box-shadow:0 8px 20px rgba(0,0,0,0.2);
 }
 
+.profile-fallback{
+    display:none;
+    width:300px;
+    height:300px;
+    margin:0 auto;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    border:8px solid white;
+    background:rgba(255,255,255,0.25);
+    color:white;
+    font-size:72px;
+    font-weight:bold;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
 header h1{
     margin-top:20px;
     font-size:40px;
@@ -138,6 +154,12 @@ footer{
         height:220px;
     }
 
+    .profile-fallback{
+        width:220px;
+        height:220px;
+        font-size:54px;
+    }
+
     header h1{
         font-size:28px;
     }
@@ -154,7 +176,9 @@ footer{
 <header>
 
 <!-- Ganti nama file foto sesuai foto Anda -->
-<img src="NurAuliaRhidatullahmi_15122002.jpeg" alt="Foto Nur Aulia Rhidatullahmi">
+<img src="NurAuliaRhidatullahmi_15122002.jpeg" alt="Foto Nur Aulia Rhidatullahmi"
+     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+<div class="profile-fallback">NA</div>
 
 <h1>Nur Aulia Rhidatullahmi</h1>
 

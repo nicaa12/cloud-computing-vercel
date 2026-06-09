@@ -1,22 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true,
-  "rewrites": [
-    {
-      "source": "/lia/",
-      "destination": "/lia/DataPribadi.html"
-    },
-    {
-      "source": "/natari/",
-      "destination": "/natari/natari-portfolio.html"
-    },
-    {
-      "source": "/nica/",
-      "destination": "/nica/templet/cv.html"
-    },
-    {
-      "source": "/susanti/",
-      "destination": "/susanti/portfolio-susanti.html"
-    }
-  ]
+  "trailingSlash": true
 }
