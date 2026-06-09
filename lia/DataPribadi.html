@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio Nur Aulia Rhidatullahmi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#fff5f7;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(to right,#ff4f81,#ff7aa2);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+header img{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    border:8px solid white;
+    object-fit:cover;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+header h1{
+    margin-top:20px;
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:20px;
+}
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+h2{
+    text-align:center;
+    color:#ff4f81;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.skill-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.skill-box:hover{
+    transform:translateY(-5px);
+}
+
+.skill-box h3{
+    color:#ff4f81;
+    margin-bottom:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+table th{
+    background:#ff7aa2;
+    color:white;
+}
+
+.contact{
+    background:#ff7aa2;
+    color:white;
+    text-align:center;
+    padding:30px;
+    border-radius:15px;
+}
+
+footer{
+    text-align:center;
+    background:#ff4f81;
+    color:white;
+    padding:20px;
+    margin-top:30px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+}
+
+@media(max-width:768px){
+
+    header img{
+        width:220px;
+        height:220px;
+    }
+
+    header h1{
+        font-size:28px;
+    }
+
+    header p{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<!-- Ganti nama file foto sesuai foto Anda -->
+<img src="NurAuliaRhidatullahmi_15122002.jpeg" alt="Foto Nur Aulia Rhidatullahmi">
+
+<h1>Nur Aulia Rhidatullahmi</h1>
+
+<p>
+Mahasiswa Informatika • Flutter Developer • Web Developer
+</p>
+
+</header>
+
+<section>
+
+<h2>Tentang Saya</h2>
+
+<div class="card">
+
+<p style="font-size:18px; line-height:1.8; text-align:center;">
+
+Halo, saya <b>Nur Aulia Rhidatullahmi</b>.
+Mahasiswa Program Studi Informatika dengan NIM
+<b>235520211007</b>.
+
+Saya memiliki minat pada pengembangan website,
+aplikasi mobile menggunakan Flutter,
+desain UI/UX, serta teknologi informasi.
+
+Saya senang belajar hal baru dan mengembangkan
+proyek digital yang kreatif dan bermanfaat.
+
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Skill Saya</h2>
+
+<div class="skills">
+
+<div class="skill-box">
+<h3>Flutter Development</h3>
+<p>Membuat aplikasi Android menggunakan Flutter dan Dart.</p>
+</div>
+
+<div class="skill-box">
+<h3>Web Development</h3>
+<p>Membangun website menggunakan HTML, CSS, JavaScript dan PHP.</p>
+</div>
+
+<div class="skill-box">
+<h3>Database MySQL</h3>
+<p>Mengelola database untuk aplikasi web dan mobile.</p>
+</div>
+
+<div class="skill-box">
+<h3>UI/UX Design</h3>
+<p>Membuat desain antarmuka aplikasi menggunakan Figma.</p>
+</div>
+
+<div class="skill-box">
+<h3>C++ Programming</h3>
+<p>Membuat program grafika komputer dan algoritma.</p>
+</div>
+
+<div class="skill-box">
+<h3>Problem Solving</h3>
+<p>Menyelesaikan permasalahan logika dan algoritma.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Pendidikan</h2>
+
+<table>
+
+<tr>
+<th>Tahun</th>
+<th>Pendidikan</th>
+<th>Institusi</th>
+</tr>
+
+<tr>
+<td>2023 - Sekarang</td>
+<td>S1 Informatika</td>
+<td>Universitas Metamedia Padang</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2>Proyek Saya</h2>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Nama Proyek</th>
+<th>Jenis</th>
+<th>Tahun</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Website Toko Pakaian</td>
+<td>Web</td>
+<td>2025</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Aplikasi Instagram Clone</td>
+<td>Flutter</td>
+<td>2025</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Sistem Informasi Perpustakaan</td>
+<td>Web</td>
+<td>2025</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Website Pernikahan</td>
+<td>Web</td>
+<td>2025</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Aplikasi Kasir Sederhana</td>
+<td>Desktop</td>
+<td>2024</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2>Galeri Proyek</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="Project 1">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop" alt="Project 2">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="Project 3">
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Prestasi & Sertifikat</h2>
+
+<div class="card">
+
+<ul style="line-height:2; margin-left:20px;">
+<li>Sertifikat Dasar Pemrograman</li>
+<li>Sertifikat Web Development</li>
+<li>Sertifikat Flutter Development</li>
+<li>Peserta Seminar Teknologi Informasi</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="contact">
+
+<h2 style="color:white;">Kontak Saya</h2>
+
+<p>📧 Email : nuraulia@gmail.com</p>
+<p>📱 WhatsApp : 08xxxxxxxxxx</p>
+<p>📷 Instagram : @nuraulia</p>
+<p>📍 Padang, Sumatera Barat</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Nur Aulia Rhidatullahmi
+<br>
+Portfolio Website Informatika
+</p>
+
+</footer>
+
+</body>
+</html>
